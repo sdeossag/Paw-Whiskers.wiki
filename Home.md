@@ -44,3 +44,8 @@ En conjunto, Paw&Whiskers busca ser una herramienta práctica, confiable y fáci
 
 ![Imagen de WhatsApp 2025-09-08 a las 22 05 31_8c7157a3](https://github.com/user-attachments/assets/3cd45532-c5b7-4ada-9383-9b4ff3b54ecd)
 
+#Funcionalidades Interesantes
+
+-Filtrar por nombre, categoria y/o precio.
+-ChatBot funcional
+-Ingresar productos desde un Excel
