@@ -40,9 +40,10 @@ El desarrollo de Paw&Whiskers aporta beneficios tanto para los usuarios finales 
 
 En conjunto, Paw&Whiskers busca ser una herramienta práctica, confiable y fácil de usar, que aporte valor tanto a los dueños de mascotas como a quienes administran el sistema.  
 
-#Diagrama de Arquitectura
+# Diagrama de Arquitectura
 
-![Imagen de WhatsApp 2025-09-08 a las 22 05 31_8c7157a3](https://github.com/user-attachments/assets/3cd45532-c5b7-4ada-9383-9b4ff3b54ecd)
+<img width="2162" height="665" alt="image" src="https://github.com/user-attachments/assets/e277f852-c18b-488a-905c-3f326eb4b7ad" />
+
 
 #Funcionalidades Interesantes
 
