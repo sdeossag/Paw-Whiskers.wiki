@@ -50,8 +50,9 @@ En conjunto, Paw&Whiskers busca ser una herramienta práctica, confiable y fáci
 <img width="2162" height="665" alt="image" src="https://github.com/user-attachments/assets/e277f852-c18b-488a-905c-3f326eb4b7ad" />
 
 
-#Funcionalidades Interesantes
+# Funcionalidades Interesantes
 
--Filtrar por nombre, categoria y/o precio.
--ChatBot funcional
--Ingresar productos desde un Excel
+- Filtrar por nombre, categoria y/o precio.
+- ChatBot funcional
+- Ingresar productos desde un Excel
+- Exportar CSV con los pedidos
