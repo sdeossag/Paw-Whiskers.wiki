@@ -1,0 +1,93 @@
+# Guía de estilo de programación – Paw&Whiskers
+
+Esta guía define cómo debe escribirse el código dentro del proyecto **Paw&Whiskers** para asegurar consistencia, legibilidad y mantenibilidad.
+
+## Estilo general
+- Usar **Python 3.10+**. 
+- Sangría de **4 espacios**.  
+- Líneas con máximo de **100 caracteres**.  
+- Nombres en inglés para el código (`CarritoItem`, `Message`, `Conversation`) y en español solo para textos de la interfaz (`{% "Añadir al carrito" %}`).  
+- Usar **snake_case** para funciones y variables: `agregar_carrito()`, `subtotal_carrito`.  
+- Usar **PascalCase** para clases: `CarritoItem`, `CuentaCliente`.  
+- Constantes en **MAYÚSCULAS**: `ESTADO_CHOICES`.  
+
+## Modelos (models.py)
+- Cada clase debe tener `__str__()` que devuelva una representación legible.  
+- Los `ForeignKey` y `ManyToManyField` siempre deben definir `on_delete`.  
+- Usar `choices` para campos con valores limitados (ej. `estado` en `Pedido`).  
+- Definir `related_name` en relaciones cuando se requiera claridad.  
+- Validar los nombres de campos: claros y descriptivos (`direccionPedido`, `metodoPago`).  
+
+## Vistas (views.py)
+- Usar **decoradores** de Django para controlar acceso (`@login_required`, `@user_passes_test`).  
+- Siempre retornar un `render()` con un **contexto claro**.  
+- Manejar mensajes al usuario con `django.contrib.messages`.  
+- Mantener vistas con una única responsabilidad.  
+- Manejar errores con `get_object_or_404` en lugar de `try/except` largos.  
+- Agrupar vistas por funcionalidad (Carrito, Productos, Pedidos, Chatbot).  
+
+## Plantillas (templates)
+- Todas las vistas deben extender de `base.html`.  
+- Todo el contenido debe estar dentro de bloques (`{% block content %}` … `{% endblock %}`).    
+- Archivos organizados en carpetas por app (`templates/carrito/`, `templates/productos/`, etc.).  
+- Evitar lógica en templates, solo mostrar datos.  
+
+## Rutas (urls.py)
+- Toda ruta debe estar asociada a un **view**.  
+- Usar nombres descriptivos para `name` en las rutas (`"ver_carrito"`, `"realizar_pedido"`).  
+- Agrupar rutas por app y usar `include()` en `urls.py` principal.  
+- Evitar duplicidad de rutas.  
+
+## JavaScript / CSS
+- Ubicar en `static/`.
+- La logica JS va en el template.
+- Usar **camelCase** en funciones JS.  
+
+## Documentación y comentarios
+- Cada archivo debe tener al inicio un comentario con **autor**.    
+- No dejar código comentado innecesario.  
+
+---
+
+# Reglas de programación – Paw&Whiskers
+
+Estas reglas son **obligatorias** en el desarrollo. Todo commit debe cumplirlas.
+
+## Reglas para **Modelos**
+1. Cada modelo debe incluir un método `__str__()` claro.  
+2. Todos los `ForeignKey` deben definir `on_delete`.  
+3. Usar `choices` para campos categóricos (ej: estado de pedido).  
+4. Cada modelo debe tener nombres de campos consistentes y descriptivos.  
+5. Se prohíbe duplicar modelos que ya existan en otra app.  
+
+## Reglas para **Vistas**
+1. Toda vista que acceda a datos de usuario debe tener `@login_required`.  
+2. Las vistas de administración deben estar protegidas con `@user_passes_test` o decoradores personalizados (`admin_required`).  
+3. Todas las vistas deben retornar un template HTML con extensión de `base.html`.  
+4. Los mensajes al usuario deben manejarse con `messages` de Django.  
+5. El acceso a objetos debe hacerse con `get_object_or_404`.  
+
+## Reglas para **Templates**
+1. Todo template debe extender de `base.html`.  
+2. Puede debe haber lógica compleja en templates (ademas condiciones simples `{% if %}`).   
+3. Los archivos deben estar en carpetas separadas por app.  
+
+## Reglas para **Rutas**
+1. Cada ruta debe estar asociada a un `view`.  
+2. No debe haber rutas “huérfanas” sin implementación.  
+3. Los nombres de rutas (`name`) deben ser únicos y representativos.  
+4. Todas las apps deben tener su propio `urls.py` y ser incluidas en el `urls.py` principal.  
+
+## Reglas para **Controladores del Chatbot**
+1. El chatbot debe validar que `message` no esté vacío.  
+2. Si el servicio externo (Groq API) no responde, se debe retornar un error JSON con código 503.  
+3. El chatbot nunca debe mostrar información de otros usuarios.  
+4. Las respuestas deben formatearse con contexto (productos, carrito, favoritos, pedidos).  
+
+## Reglas para **Pedidos**
+1. Antes de crear un pedido se debe verificar disponibilidad de stock.  
+2. Después de confirmar un pedido, los productos deben descontar stock.  
+3. Todo pedido debe registrarse en `RegistroActividad`.  
+4. El estado de un pedido solo puede cambiarse desde vistas de administración.  
+5. Exportar pedidos en CSV solo desde vistas con permisos de admin.  
+
