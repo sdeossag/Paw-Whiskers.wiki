@@ -61,3 +61,8 @@ En conjunto, Paw&Whiskers busca ser una herramienta práctica, confiable y fáci
 - Exportar CSV con los pedidos
 
 
+# Pruebas Unitarias
+
+<img width="1917" height="1076" alt="image" src="https://github.com/user-attachments/assets/6842bb6d-8c6c-4c21-8e59-d1506f8d40b9" />
+
+
