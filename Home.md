@@ -74,5 +74,8 @@ Esta prueba verifica el ciclo de vida completo de un pedido desde su creación h
 
 <img width="859" height="927" alt="image" src="https://github.com/user-attachments/assets/3a323634-1a59-43c6-8c4e-ac6e18311575" />
 
+# Consumo de API de compañia externa
+
+Para cumplir con el requisito de consumir un servicio de una compañía tercera, hemos integrado la API de Groq en nuestra aplicación mediante un chatbot inteligente de atención al cliente. Groq es una plataforma de inteligencia artificial que proporciona modelos de lenguaje de última generación a través de su API REST. En nuestra implementación, cuando un usuario interactúa con el chatbot, la aplicación Django realiza peticiones HTTP POST al endpoint de Groq enviando las consultas del usuario, y recibe respuestas generadas por IA en formato JSON que luego desplegamos en tiempo real en la interfaz. Este servicio externo nos permite ofrecer asistencia automatizada 24/7 a nuestros clientes, respondiendo preguntas sobre productos, políticas de la tienda, y brindando recomendaciones personalizadas, todo sin necesidad de implementar nuestra propia infraestructura de inteligencia artificial. La integración demuestra cómo nuestra aplicación puede comunicarse eficazmente con servicios externos mediante APIs, consumiendo recursos de terceros para enriquecer la experiencia del usuario.
 
 
