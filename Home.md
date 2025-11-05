@@ -63,6 +63,16 @@ En conjunto, Paw&Whiskers busca ser una herramienta práctica, confiable y fáci
 
 # Pruebas Unitarias
 
-<img width="1917" height="1076" alt="image" src="https://github.com/user-attachments/assets/6842bb6d-8c6c-4c21-8e59-d1506f8d40b9" />
+Prueba 1: CarritoCalculosTest
+Esta prueba verifica que los cálculos matemáticos del carrito de compras funcionen correctamente utilizando productos que simulan el inventario real de la tienda de mascotas. La prueba crea dos productos (un collar para perro premium y un juguete interactivo para gato), los agrega al carrito con cantidades específicas (2 collares y 3 juguetes), y luego valida que el subtotal, los impuestos del 19% y el total final se calculen correctamente. Durante la ejecución, se muestran detalladamente todos los productos agregados con sus precios unitarios, cantidades y subtotales individuales, así como el resumen financiero completo del carrito. Esto garantiza que el sistema calcule con precisión los montos a cobrar a los clientes, evitando errores financieros que podrían resultar en pérdidas para el negocio o en cobros incorrectos a los usuarios.
+
+<img width="849" height="803" alt="image" src="https://github.com/user-attachments/assets/0a3c9596-206b-49d2-974e-8dddd260603f" />
+
+
+Prueba 2: PedidoEstadoTest
+Esta prueba verifica el ciclo de vida completo de un pedido desde su creación hasta la actualización de su estado, utilizando productos que simulan el inventario real de la tienda. La prueba crea dos productos (una cama ortopédica y alimento premium para gatos), calcula el total del pedido incluyendo impuestos basándose en cantidades específicas, genera un pedido con estado inicial "Pendiente" y registra el pago asociado. Durante la ejecución, se muestra detalladamente cada producto incluido en el pedido con sus cálculos, el resumen financiero completo, la información del cliente, y el proceso de actualización del estado a "Finalizado". Esto asegura que el sistema de gestión de pedidos funcione correctamente en todas sus etapas: creación, asociación de pagos, almacenamiento de datos y transiciones de estado, garantizando la integridad de la información y el correcto seguimiento de las órdenes de los clientes desde su inicio hasta su finalización.
+
+<img width="859" height="927" alt="image" src="https://github.com/user-attachments/assets/3a323634-1a59-43c6-8c4e-ac6e18311575" />
+
 
 
